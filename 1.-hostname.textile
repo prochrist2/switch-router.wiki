@@ -14,6 +14,6 @@ switch(config-line)#line vty 0 5 (0포트부터 5포트까지 콘솔접속가능
 ip 주소넣기
 switch(config)#interface vlan 1 (vlan환경으로 들어간다)
 switch(config-if)#ip address 'ip주소‘ ’넷마스크주소‘
-switch(config-if)#noshutdown (셧다운x 명령어, 꼭실행해준다) 
+switch(config-if)#no shutdown (셧다운x 명령어, 꼭실행해준다) 
 
 switch#copy running-config startup-config 
