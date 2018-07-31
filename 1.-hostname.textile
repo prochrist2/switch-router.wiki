@@ -1,0 +1,19 @@
+시스코 스위치,라우터 실행 명령어
+switch>enable (현재 유저모드,컨피그 들어가는명령어)
+switch#config terminal (현재 컨피그 모드, 글로벌 컨피그모드 들어가는 명령어conf t)
+switch(config)#hostname '호스트로쓸이름‘ (현재 글로벌컨피그 모드, 호스트이름지정)
+switch(config)#enable password '암호‘ (암호지정 ssjb)
+switch(config)#enable secret '암호‘ (암호지정 ssjb) 둘중 한가지만 선택해 암호설정
+
+텔넷 접속하기위한 설정
+switch(config)#line console 0 (콘솔설정 명령어)
+switch(config-line)#password ss1188 (콘솔들어갈 때 암호설정, 서브인터페이스모드)
+switch(config-line)#login (로긴명령어를 써야 콘솔들어갈 때 암호 확인을한다)
+switch(config-line)#line vty 0 5 (0포트부터 5포트까지 콘솔접속가능하게 한다 임의로 바꿀수 있다)
+
+ip 주소넣기
+switch(config)#interface vlan 1 (vlan환경으로 들어간다)
+switch(config-if)#ip address 'ip주소‘ ’넷마스크주소‘
+switch(config-if)#noshutdown (셧다운x 명령어, 꼭실행해준다) 
+
+switch#copy running-config startup-config 
