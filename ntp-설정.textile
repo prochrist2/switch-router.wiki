@@ -1,0 +1,24 @@
+configure 
+ntp server 172.21.47.11 prefer use-vrf management
+ntp server 172.21.74.11 use-vrf management
+ntp access-group peer ntp-acl
+ip access-list ntp-acl
+ 10 permit ip 172.21.47.11/32 any 
+ 20 permit ip 172.21.74.11/32 any
+ exit
+clock timezone KST 9 0
+end
+
+
+mgmt_sw# show clock 
+17:29:24.546 KST Sun May 26 2019
+Time source is NTP
+mgmt_sw# show ntp peer-status 
+Total peers : 2
+* - selected for sync, + -  peer mode(active), 
+- - peer mode(passive), = - polled in client mode 
+    remote                                 local                                   st   poll   reach delay   vrf
+-----------------------------------------------------------------------------------------------------------------------
+=172.21.74.11                            0.0.0.0                                  2   64     377   0.00977management
+*172.21.47.11                            0.0.0.0                                  2   64     377   0.00049management
+mgmt_sw# 
