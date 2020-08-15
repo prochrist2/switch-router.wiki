@@ -14,4 +14,5 @@
 <br>  switchport
 <br>  switchport mode trunk
 <br>  switchport trunk allowed vlan 10,20,30,40,50,60,99
+<br>  channel-group 999 mode active
 <br>  end
