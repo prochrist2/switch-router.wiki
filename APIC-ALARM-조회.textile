@@ -1,0 +1,9 @@
+[Current Alarm]
+show faults leaf 1022 
+
+[Alarm & Event History]
+show events leaf 1022
+
+show events leaf sbec01leaf02-s2
+
+
