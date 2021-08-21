@@ -1,6 +1,8 @@
 show firewall counter filter 5G_blacklist_v6 To_PSN  
 
 ###########################
+set cli timestamp 
+###########################
 {master}[edit]
 busn@W.Busan-CSQ127# load set terminal 
 Aug 20 01:04:11
