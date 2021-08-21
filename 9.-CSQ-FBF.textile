@@ -1,0 +1,41 @@
+show firewall counter filter 5G_blacklist_v6 To_PSN  
+
+###########################
+{master}[edit]
+busn@W.Busan-CSQ127# load set terminal 
+Aug 20 01:04:11
+
+###########################
+{master}[edit]
+busn@W.Busan-CSQ127# show | compare 210820_before 
+Aug 20 04:50:13
+###########################
+
+
+set policy-options prefix-list To_PSN 2001:e60:cf10::/128                                                     
+
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN_DNS from destination-address 2001:e60:e000::1:0:0/96
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN_DNS from destination-address 64:ff9b::/96
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN_DNS from source-prefix-list To_PSN
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN_DNS then count To_PSN
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN_DNS then routing-instance To_PSN
+
+insert firewall family inet6 filter 5G_blacklist_v6 term To_PSN_DNS before term DNS
+
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN from source-prefix-list To_PSN
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN then count To_PSN
+set firewall family inet6 filter 5G_blacklist_v6 term To_PSN then routing-instance To_PSN
+
+insert firewall family inet6 filter 5G_blacklist_v6 term To_PSN before term 5G_blacklist_v6_Permit
+
+set routing-instances To_PSN instance-type forwarding
+set routing-instances To_PSN routing-options rib To_PSN.inet6.0 static route ::/0 next-hop 2001:e60:e650:5104:10:59:150:42
+set routing-instances To_PSN routing-options rib To_PSN.inet6.0 static route ::/0 next-hop 2001:e60:e650:5104:10:59:150:4a
+
+set routing-options interface-routes rib-group inet6 LEAK-INTERFACE_v6
+set routing-options rib-groups LEAK-INTERFACE_v6 import-rib inet6.0
+set routing-options rib-groups LEAK-INTERFACE_v6 import-rib To_PSN.inet6.0
+
+show | compare
+commit check
+commit
