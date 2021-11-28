@@ -42,4 +42,38 @@ inet6.0: 2055 destinations, 3809 routes (2055 active, 0 holddown, 0 hidden)
 {master}
 busn@W.Busan-CSQ127> 
 
+
+
 ***
+
+
+[IOS XR, 무선GW]
+RP/0/RP0/CPU0:M.Busan-GWN127#show route ipv6 2001:e60:ca10::/44                
+Mon Nov 29 00:45:48.461 KST
+
+% Network not in table
+
+RP/0/RP0/CPU0:M.Busan-GWN127#show route ipv6 longer-prefixes 2001:e60:ca10::/44
+Mon Nov 29 00:45:50.286 KST
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, (!) - FRR Backup path
+
+S    2001:e60:ca10::/45 
+      [1/0] via 2001:e60:e650:5101:10:59:131:2, 14w2d, TenGigE0/1/0/15
+      [1/0] via 2001:e60:e650:5101:10:59:131:1a, 14w2d, TenGigE0/1/0/16
+      [1/0] via 2001:e60:e650:5101:10:59:131:1e, 14w2d, TenGigE0/1/0/51
+      [1/0] via 2001:e60:e650:5101:10:59:131:32, 14w2d, TenGigE0/1/0/53
+      [1/0] via 2001:e60:e650:5101:10:59:131:36, 14w2d, TenGigE0/1/0/54
+      [1/0] via 2001:e60:e650:5101:10:59:131:6, 14w2d, TenGigE0/3/0/15
+      [1/0] via 2001:e60:e650:5101:10:59:131:22, 14w2d, TenGigE0/3/0/16
+      [1/0] via 2001:e60:e650:5101:10:59:131:26, 14w2d, TenGigE0/3/0/51
+      [1/0] via 2001:e60:e650:5101:10:59:131:3a, 14w2d, TenGigE0/3/0/53
+      [1/0] via 2001:e60:e650:5101:10:59:131:3e, 14w2d, TenGigE0/3/0/54
