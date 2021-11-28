@@ -1,0 +1,45 @@
+[N9K, PSN]
+W.Busan-PSN021# show ipv6 route 2001:e60:ca10::/44
+IPv6 Routing Table for VRF "default"
+'*' denotes best ucast next-hop
+'**' denotes best mcast next-hop
+'[x/y]' denotes [preference/metric]
+
+Route not found
+W.Busan-PSN021# show ipv6 route 2001:e60:ca10::/44 longer-prefixes 
+IPv6 Routing Table for VRF "default"
+'*' denotes best ucast next-hop
+'**' denotes best mcast next-hop
+'[x/y]' denotes [preference/metric]
+
+2001:e60:ca10::/45, ubest/mbest: 2/0
+    *via 2001:e60:e650:5104:10:59:150:41, Po110, [1/0], 12w4d, static
+    *via 2001:e60:e650:5104:10:59:150:45, Po120, [1/0], 12w4d, static
+     via 2001:e60:e650:5104:10:59:150:66, Vlan900, [130/0], 12w2d, static
+W.Busan-PSN021# 
+
+
+
+***
+
+
+
+
+[QFX10008, CSQ]
+busn@W.Busan-CSQ127> show route 2001:e60:ca10::/44 
+
+inet6.0: 2055 destinations, 3809 routes (2055 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+2001:e60:ca10::/45 *[Static/5] 22w4d 22:47:58, tag 1002
+                    > to 2001:e60:e650:5105:10:20:71:12 via et-1/0/2.0
+                      to 2001:e60:e650:5105:10:20:71:16 via et-3/0/2.0
+                    [BGP/200] 22w4d 22:47:56, localpref 100, from 2400:800:500:0:175:254:0:128
+                      AS path: I, validation-state: unverified
+                    > to fe80::52c7:9ff:fe0e:cb63 via et-1/0/0.0
+                      to fe80::52c7:9ff:fe0e:cf33 via et-3/0/0.0
+
+{master}
+busn@W.Busan-CSQ127> 
+
+***
