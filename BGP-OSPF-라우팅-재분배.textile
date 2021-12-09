@@ -1,0 +1,6 @@
+1. 무선GW
+show bgp ipv6 unicast neighbors 2001:e60:e000:0:211:246:101:229 advertised-routes 
+
+show bgp neighbor 210.183.28.197 advertised-routes 
+
+
