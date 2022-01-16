@@ -1,0 +1,5 @@
+1. 설정
+set interfaces xe-0/0/0 unit 0 family iso
+
+2. 해제
+delete interfaces xe-0/0/0 unit 0 family iso
