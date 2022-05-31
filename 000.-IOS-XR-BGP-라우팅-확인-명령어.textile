@@ -1,0 +1,8 @@
+1. Neighbor 확인
+show bgp summary
+
+2. 광고하는 라우팅 확인
+show bgp advertised neighbor 112.174.0.127 summary 
+
+3. 광고받는 라우팅 확인
+show bgp neighbor 112.174.0.127 route
